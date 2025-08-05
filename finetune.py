@@ -102,7 +102,8 @@ def bc_finetune(cfg: DictConfig):
                 trainer.save_checkpoint(cfg.checkpoint_path, misc.GLOBAL_STEP)
                 return
             elif misc.GLOBAL_STEP % cfg.save_freq == 0:
-                trainer.save_checkpoint(cfg.checkpoint_path, misc.GLOBAL_STEP)
+                ckpt_path = f"{cfg.checkpoint_path}_{misc.GLOBAL_STEP}.ckpt"
+                trainer.save_checkpoint(ckpt_path, misc.GLOBAL_STEP)
 
     # gracefully handle and log errors
     except Exception:

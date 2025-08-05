@@ -55,7 +55,7 @@ def load_resnet18(model_name="IN_1M_resnet18", device=torch.device("cuda:0")):
     restore_path = os.path.join(FEATURE_PATH, f"resnet18/{model_name}.pth")
     model = resnet.ResNet(
         size=18,
-        pretrained=None,
+        # pretrained=None,
         restore_path=restore_path,
         norm_cfg=dict(name="group_norm", num_groups=16),
     )

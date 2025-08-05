@@ -68,7 +68,9 @@ def _get_task_path(task):
     if task in ("transport", "tool_hang"):
         _MAX_STEPS = 725
 
-    task_path = os.path.expanduser(f"~/robomimic/datasets/{task}/ph/low_dim.hdf5")
+    task_path = os.path.expanduser(
+        f"~/dit_ws/src/robomimic/datasets/{task}/ph/low_dim.hdf5"
+    )
     assert os.path.exists(task_path), "Missing task data!"
     return task_path
 
